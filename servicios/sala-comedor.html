@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limpieza de Sala Comedor | Total Cleaning H&A S.A.S.</title>
+    <meta name="description" content="Limpieza profesional de salas y comedores a domicilio en Bogotá. Eliminamos manchas, ácaros y bacterias.">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos específicos para la página de servicio */
+        .servicio-detalle {
+            min-height: 100vh;
+            padding: 8rem 5% 4rem;
+            background: linear-gradient(135deg, #e0fbfc 0%, #bde0fe 100%);
+        }
+
+        .servicio-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 168, 232, 0.2);
+        }
+
+        .servicio-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: var(--white);
+            padding: 3rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .servicio-header::before {
+            content: '✨';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+
+        .servicio-header::after {
+            content: '✨';
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 3rem;
+            opacity: 0.3;
+        }
+
+        .servicio-header i {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .servicio-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .servicio-header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .servicio-content {
+            padding: 3rem;
+        }
+
+        .servicio-galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .servicio-galeria img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .servicio-galeria img:hover {
+            transform: scale(1.05);
+        }
+
+        .servicio-info {
+            margin-bottom: 3rem;
+        }
+
+        .servicio-info h2 {
+            color: var(--dark-blue);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .servicio-info p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .servicio-beneficios-lista {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .beneficio-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--sparkle), var(--light-blue));
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+
+        .beneficio-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .beneficio-item i {
+            font-size: 2rem;
+            color: var(--primary-blue);
+        }
+
+        .beneficio-item span {
+            font-weight: 700;
+            color: var(--dark-blue);
+            font-size: 1.1rem;
+        }
+
+        .servicio-proceso {
+            background: linear-gradient(135deg, rgba(0, 168, 232, 0.05), rgba(144, 224, 239, 0.1));
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+        }
+
+        .servicio-proceso h3 {
+            color: var(--dark-blue);
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .proceso-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin: 0 auto 1rem;
+        }
+
+        .step h4 {
+            color: var(--dark-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        .servicio-cta {
+            text-align: center;
+            padding: 3rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+            border-radius: 20px;
+            margin-top: 3rem;
+        }
+
+        .servicio-cta h2 {
+            color: var(--white);
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .servicio-cta p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-whatsapp-large {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--whatsapp);
+            color: var(--white);
+            padding: 1.5rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.3rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-whatsapp-large:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.5);
+        }
+
+        .btn-volver {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+        }
+
+        .btn-volver:hover {
+            color: var(--dark-blue);
+            transform: translateX(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .servicio-header h1 {
+                font-size: 2rem;
+            }
+
+            .servicio-content {
+                padding: 2rem 1.5rem;
+            }
+
+            .servicio-galeria {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación simplificada -->
+    <header class="navbar">
+        <div class="logo-container">
+            <img src="../img/img_Principal.png" alt="Total Cleaning Logo" class="logo-img">
+            <div class="logo-text">
+                <span class="logo-main">TOTAL CLEANING</span>
+                <span class="logo-sub">H&A S.A.S.</span>
+            </div>
+        </div>
+        <a href="../index.html" class="btn-nav">
+            <i class="fas fa-home"></i> Inicio
+        </a>
+    </header>
+
+    <!-- Contenido del Servicio -->
+    <section class="servicio-detalle">
+        <div class="servicio-container">
+            
+            <div class="servicio-header">
+                <i class="fas fa-couch"></i>
+                <h1>Limpieza de Sofas y puffs</h1>
+                <p>Devolvemos la frescura y el color original a tus muebles</p>
+            </div>
+
+            <div class="servicio-content">
+                
+                <a href="../index.html#servicios" class="btn-volver">
+                    <i class="fas fa-arrow-left"></i> Volver a servicios
+                </a>
+
+                <!-- Galería de imágenes -->
+                <div class="servicio-galeria">
+                    <img src="../img/sala-antes.jpg" alt="Sala antes de la limpieza">
+                    <img src="../img/sala-despues.jpg" alt="Sala después de la limpieza">
+                    <img src="../img/sala-proceso.jpg" alt="Proceso de limpieza">
+                </div>
+
+                <!-- Información del servicio -->
+                <div class="servicio-info">
+                    <h2><i class="fas fa-info-circle"></i> ¿En qué consiste?</h2>
+                    <p>
+                        Realizamos una <strong>limpieza profunda e higienización</strong> de tus salas y comedores 
+                        utilizando equipos industriales de inyección-succión que extraen la suciedad desde las 
+                        fibras más profundas del tejido.
+                    </p>
+                    <p>
+                        Nuestro proceso elimina ácaros, bacterias, manchas difíciles y olores desagradables, 
+                        dejando tus muebles no solo limpios visualmente, sino <strong>completamente desinfectados</strong> 
+                        y seguros para tu familia.
+                    </p>
+                </div>
+
+                <!-- Beneficios -->
+                <div class="servicio-info">
+                    <h2><i class="fas fa-star"></i> Beneficios</h2>
+                    <div class="servicio-beneficios-lista">
+                        <div class="beneficio-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Secado rápido (2-4 horas)</span>
+                        </div>
+                        <div class="beneficio-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Sin desarmar muebles</span>
+                        </div>
+                        <div class="beneficio-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Elimina el 99% de ácaros</span>
+                        </div>
+                        <div class="beneficio-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Productos ecológicos</span>
+                        </div>
+                        <div class="beneficio-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Recupera el color</span>
+                        </div>
+                        <div class="beneficio-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Elimina malos olores</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proceso -->
+                <div class="servicio-proceso">
+                    <h3><i class="fas fa-cogs"></i> Nuestro Proceso</h3>
+                    <div class="proceso-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <h4>Inspección</h4>
+                            <p>Evaluamos el tipo de tela y el nivel de suciedad</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <h4>Aspirado</h4>
+                            <p>Removemos polvo y partículas superficiales</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <h4>Limpieza</h4>
+                            <p>Aplicamos productos y limpieza profunda</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <h4>Secado</h4>
+                            <p>Extracción total de humedad</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA WhatsApp -->
+                <div class="servicio-cta">
+                    <h2>¿Listo para renovar tu sala?</h2>
+                    <p>Cotiza sin compromiso y agenda tu servicio hoy mismo</p>
+                    <a href="https://wa.me/573239381112?text=Hola,%20quiero%20cotizar%20la%20limpieza%20de%20mi%20sala%20y%20comedor" class="btn-whatsapp-large" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Cotizar por WhatsApp
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Botón Flotante WhatsApp -->
+    <a href="https://wa.me/573239381112?text=Hola,%20tengo%20una%20consulta%20sobre%20la%20limpieza%20de%20sala" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
