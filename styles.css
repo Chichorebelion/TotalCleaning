@@ -856,3 +856,31 @@ body {
 .card-servicio-link:hover .card-cta i {
     transform: translateX(5px);
 }
+/* Logo como botón de inicio */
+.logo-link {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+
+.logo-link:hover {
+    background: rgba(0, 168, 232, 0.1);
+    transform: scale(1.05);
+}
+
+.logo-link:hover .logo-main {
+    color: var(--primary-blue);
+}
+
+.logo-link:hover .logo-img {
+    transform: rotate(10deg);
+}
+
+.logo-img {
+    transition: transform 0.3s;
+}
